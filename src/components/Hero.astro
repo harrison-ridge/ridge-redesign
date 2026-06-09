@@ -1,0 +1,106 @@
+---
+import { assets } from '../lib/site';
+---
+
+<section class="hero on-dark" id="hero">
+  <video
+    class="hero__video"
+    src={assets.heroVideo}
+    poster={assets.heroPoster}
+    autoplay
+    muted
+    loop
+    playsinline
+  ></video>
+  <div class="hero__scrim"></div>
+
+  <div class="container hero__content">
+    <span class="kicker kicker--lime">Full-Service Digital Marketing · Basking Ridge, NJ</span>
+    <h1 class="h-display">
+      Be the brand <em>AI&nbsp;recommends</em> —<br />and buyers remember.
+    </h1>
+    <p class="lead">
+      Search has split between Google and AI assistants. Ridge builds brands, websites and
+      content that win in both — backed by 20+ years of creative marketing and smart strategy
+      for 100+ national and global brands.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--lime btn--lg" href="/ai-search-audit/">Get Your Free AI Search Audit</a>
+      <a class="btn btn--ghost btn--lg" href="/#work">See Our Work</a>
+    </div>
+    <p class="hero__proof">
+      No egos here. Only results — like <strong>600%</strong> traffic growth and
+      <strong>184%</strong> more online orders.
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--teal-ink);
+    color: var(--white);
+    min-height: min(88vh, 56rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__video,
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__video {
+    object-fit: cover;
+    max-width: none;
+  }
+
+  .hero__scrim {
+    background:
+      linear-gradient(100deg, rgba(6, 42, 45, 0.92) 25%, rgba(6, 42, 45, 0.55) 60%, rgba(6, 42, 45, 0.35));
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(5rem, 12vw, 9rem);
+    max-width: var(--container);
+  }
+
+  .hero h1 {
+    color: var(--white);
+    max-width: 13.5em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--lime);
+  }
+
+  .hero .lead {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 36em;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero__proof {
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .hero__proof strong {
+    color: var(--lime);
+    font-weight: 700;
+  }
+</style>

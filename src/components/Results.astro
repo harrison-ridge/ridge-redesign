@@ -1,0 +1,115 @@
+---
+import { results, testimonial } from '../lib/site';
+---
+
+<section class="results section" id="results">
+  <div class="container">
+    <div class="text-center measure">
+      <span class="kicker">Proof, Not Promises</span>
+      <h2 class="h-section">The results are in the ROI</h2>
+      <p class="lead" style="margin-inline:auto">
+        Real numbers from real engagements. Just imagine what we can do for you.
+      </p>
+    </div>
+
+    <dl class="results__grid">
+      {results.map((r) => (
+        <div class="stat">
+          <dt class="stat__label">{r.label}</dt>
+          <dd class="stat__value">{r.value}</dd>
+          <dd class="stat__client">{r.client}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <figure class="quote">
+      <blockquote>“{testimonial.quote}”</blockquote>
+      <figcaption>
+        <strong>{testimonial.name}</strong>
+        <span>{testimonial.title}, {testimonial.org}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .results {
+    background: var(--white);
+  }
+
+  .results__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 3.25rem 0 0;
+  }
+
+  .stat {
+    text-align: center;
+    background: var(--teal-wash);
+    border-radius: var(--radius);
+    padding: 2.25rem 1.25rem;
+    border-top: 4px solid var(--teal);
+  }
+
+  .stat__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    line-height: 1;
+    color: var(--teal-dark);
+    margin: 0;
+  }
+
+  .stat__label {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+    order: 1;
+  }
+
+  .stat__client {
+    margin: 0.6rem 0 0;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+  }
+
+  .quote {
+    margin: 4rem auto 0;
+    max-width: 50em;
+    text-align: center;
+  }
+
+  .quote blockquote {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--gray-700);
+  }
+
+  .quote figcaption strong {
+    display: block;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+
+  .quote figcaption span {
+    font-size: 0.9375rem;
+    color: var(--gray-500);
+  }
+
+  @media (max-width: 920px) {
+    .results__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .results__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

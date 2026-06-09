@@ -1,0 +1,338 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { assets } from '../lib/site';
+
+const title       = 'Free AI Search Audit | See How AI Sees Your Brand | Ridge Marketing';
+const description =
+  'Request a free AI Search Audit from Ridge Marketing. See how ChatGPT, Perplexity, Gemini and Google AI describe and recommend your brand — and get a roadmap to improve your AI visibility.';
+
+const faqs = [
+  {
+    q: 'What is an AI Search Audit?',
+    a: 'An AI Search Audit tests how AI engines like ChatGPT, Perplexity, Gemini and Google AI Overviews see your brand: whether you appear in answers for the questions your buyers ask, how accurately you’re described, which sources AI cites about you, and how you compare to competitors.',
+  },
+  {
+    q: 'How is AEO different from SEO?',
+    a: 'SEO optimizes your site to rank in traditional search results. AEO (answer engine optimization) optimizes your brand to be cited and recommended inside AI-generated answers — through structured data, authoritative content, third-party citations and machine-readable site architecture. You need both: buyers now split their journey between Google and AI assistants.',
+  },
+  {
+    q: 'What do I get with the free audit?',
+    a: 'A scored report covering your visibility across major AI engines, how AI describes your brand versus competitors, the sources influencing those answers, and a prioritized list of fixes — delivered and walked through by a Ridge strategist, with no obligation.',
+  },
+  {
+    q: 'How long does the audit take?',
+    a: 'Most audits are completed within a few business days of your request. The walkthrough call takes about 30 minutes.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type':    'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type':          'Question',
+    name:             f.q,
+    acceptedAnswer:   { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base title={title} description={description} schema={[faqSchema]}>
+  <section class="hero on-dark">
+    <div class="container hero__grid">
+      <div>
+        <span class="kicker kicker--lime">Free · No Obligation</span>
+        <h1 class="h-display">See your brand the way <em>AI sees it</em></h1>
+        <p class="lead">
+          Your next customer is asking ChatGPT for a recommendation right now. Our free AI
+          Search Audit shows you exactly what it says about you — and your competitors.
+        </p>
+        <ul class="hero__checks">
+          <li>Visibility scores across ChatGPT, Perplexity, Gemini &amp; Google AI</li>
+          <li>How AI describes you vs. your top competitors</li>
+          <li>The sources shaping those answers — and how to influence them</li>
+          <li>A prioritized action plan, walked through by a strategist</li>
+        </ul>
+      </div>
+
+      <form
+        class="audit-form"
+        name="ai-audit"
+        method="POST"
+        action="https://ridgemarketing.com/ai-visibility-audit/"
+      >
+        <h2>Request your free audit</h2>
+        <label>
+          Name
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          Work email
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>
+          Company website
+          <input type="url" name="website" placeholder="https://" required />
+        </label>
+        <label>
+          What does your company do? <span>(one sentence is fine)</span>
+          <textarea name="about" rows="3"></textarea>
+        </label>
+        <button class="btn btn--lime btn--lg" type="submit">Request My Free Audit</button>
+        <p class="audit-form__fine">
+          No spam, no obligation. We’ll deliver your audit within a few business days.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section steps">
+    <div class="container">
+      <div class="text-center measure">
+        <span class="kicker">How It Works</span>
+        <h2 class="h-section">Three steps to AI visibility</h2>
+      </div>
+      <ol class="steps__grid">
+        <li>
+          <img src={assets.auditTool1} alt="AI audit visibility report" loading="lazy" />
+          <h3><span>1.</span> We test</h3>
+          <p>
+            We query every major AI engine with the questions your buyers actually ask, and
+            score how often — and how favorably — your brand appears.
+          </p>
+        </li>
+        <li>
+          <img src={assets.auditTool2} alt="AI audit competitor comparison" loading="lazy" />
+          <h3><span>2.</span> We diagnose</h3>
+          <p>
+            We trace the sources AI relies on, audit your site’s machine-readability and find
+            the gaps letting competitors take your spot in the answer.
+          </p>
+        </li>
+        <li>
+          <img src={assets.auditTool3} alt="AI audit action plan" loading="lazy" />
+          <h3><span>3.</span> You decide</h3>
+          <p>
+            You get a prioritized roadmap. Fix it in-house, or have Ridge’s SEO/AEO team
+            execute it. Either way, the audit is yours to keep.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="container measure">
+      <span class="kicker">Good Questions</span>
+      <h2 class="h-section">AI search, answered</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner />
+</Base>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(55rem 35rem at 80% 0%, rgba(0, 171, 182, 0.3), transparent 60%),
+      var(--teal-ink);
+    color: var(--white);
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .hero h1 {
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--lime);
+  }
+
+  .hero .lead {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .hero__checks {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .hero__checks li {
+    position: relative;
+    padding-left: 1.9rem;
+  }
+
+  .hero__checks li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  .audit-form {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 2.25rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .audit-form h2 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .audit-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .audit-form label span {
+    font-weight: 400;
+    color: var(--gray-500);
+  }
+
+  .audit-form input,
+  .audit-form textarea {
+    font: inherit;
+    font-weight: 300;
+    padding: 0.75rem 0.9rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 0.5rem;
+    background: var(--white);
+  }
+
+  .audit-form input:focus,
+  .audit-form textarea:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+    border-color: var(--teal);
+  }
+
+  .audit-form .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .audit-form__fine {
+    margin: 0;
+    font-size: 0.8125rem;
+    text-align: center;
+    color: var(--gray-500);
+  }
+
+  .steps {
+    background: var(--warm);
+  }
+
+  .steps__grid {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+  }
+
+  .steps__grid li {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+  }
+
+  .steps__grid img {
+    border-radius: 0.5rem;
+    margin-bottom: 1.25rem;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .steps__grid h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1875rem;
+  }
+
+  .steps__grid h3 span {
+    color: var(--teal);
+  }
+
+  .steps__grid p {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    margin: 0;
+  }
+
+  .faq {
+    background: var(--white);
+  }
+
+  .faq details {
+    border-bottom: 1px solid var(--gray-200);
+    padding-block: 1.1rem;
+  }
+
+  .faq summary {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 2rem;
+  }
+
+  .faq summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--teal);
+    transition: transform 0.2s ease;
+  }
+
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq details p {
+    margin: 0.85rem 0 0;
+    color: var(--gray-600);
+  }
+
+  @media (max-width: 920px) {
+    .hero__grid,
+    .steps__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

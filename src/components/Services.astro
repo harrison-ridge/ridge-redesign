@@ -1,0 +1,120 @@
+---
+import { services } from '../lib/site';
+---
+
+<section class="services section" id="services">
+  <div class="container">
+    <div class="text-center measure">
+      <span class="kicker">What We Do</span>
+      <h2 class="h-section">Your full-service digital marketing agency</h2>
+      <p class="lead" style="margin-inline:auto">
+        Strategy, creative and execution under one roof — so every channel pulls in the
+        same direction: more visibility, more pipeline, more growth.
+      </p>
+    </div>
+
+    <div class="services__grid">
+      {services.map((s) => (
+        <article class:list={['card', { 'card--featured': s.featured }]}>
+          {s.featured && <span class="card__badge">Most in demand</span>}
+          <img class="card__icon" src={s.icon} alt="" width="56" height="56" loading="lazy" />
+          <h3>{s.title}</h3>
+          <p>{s.blurb}</p>
+          <a class="card__link" href={s.featured ? '/ai-search-audit/' : '/contact/'}>
+            {s.featured ? 'Get your free audit' : 'Let’s talk'} →
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--warm);
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.25rem;
+  }
+
+  .card {
+    position: relative;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem 1.6rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .card--featured {
+    background: linear-gradient(150deg, var(--teal-tint), var(--white) 70%);
+    outline: 2px solid var(--teal);
+  }
+
+  .card__badge {
+    position: absolute;
+    top: -0.8rem;
+    left: 1.75rem;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+  }
+
+  .card__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .card h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    margin-bottom: 0.4em;
+  }
+
+  .card p {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    flex-grow: 1;
+  }
+
+  .card__link {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--teal-dark);
+  }
+
+  .card__link:hover {
+    color: var(--teal);
+  }
+
+  @media (max-width: 920px) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,157 @@
+---
+import { assets } from '../lib/site';
+---
+
+<section class="aiv on-dark" id="ai-visibility">
+  <div class="container aiv__grid">
+    <div class="aiv__copy">
+      <span class="kicker kicker--lime">AI Visibility · SEO / AEO / GEO</span>
+      <h2 class="h-section">Is your brand visible to AI?</h2>
+      <p class="lead">
+        When prospects ask ChatGPT, Perplexity or Google AI for a recommendation, do you show
+        up — or does your competitor? Most brands have no idea. We do, and we can show you.
+      </p>
+
+      <ul class="aiv__points">
+        <li>
+          <strong>AI Search Audit.</strong> We test how every major AI engine sees, describes
+          and recommends your brand against competitors.
+        </li>
+        <li>
+          <strong>Answer-engine optimization.</strong> Structured data, citations and content
+          formatted the way AI assistants actually consume it.
+        </li>
+        <li>
+          <strong>Classic SEO, still done right.</strong> Technical health, keywords and
+          authority — because Google still drives the other half of your buyers.
+        </li>
+      </ul>
+
+      <div class="aiv__cta">
+        <a class="btn btn--lime btn--lg" href="/ai-search-audit/">Request Your Free Audit</a>
+        <span class="aiv__note">Free · No obligation · Results in days</span>
+      </div>
+    </div>
+
+    <div class="aiv__visual">
+      <img
+        class="aiv__main"
+        src={assets.aiAudit}
+        alt="Ridge AI Search Audit report"
+        loading="lazy"
+      />
+      <img
+        class="aiv__float aiv__float--1"
+        src={assets.auditTool1}
+        alt="AI visibility score detail"
+        loading="lazy"
+      />
+      <img
+        class="aiv__float aiv__float--2"
+        src={assets.auditTool2}
+        alt="AI engine comparison detail"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .aiv {
+    background:
+      radial-gradient(60rem 40rem at 85% 10%, rgba(0, 171, 182, 0.25), transparent 60%),
+      var(--teal-ink);
+    color: var(--white);
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  .aiv__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .aiv h2 {
+    color: var(--white);
+  }
+
+  .aiv__points {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .aiv__points li {
+    padding-left: 1.75rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .aiv__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    background: var(--lime);
+  }
+
+  .aiv__points strong {
+    color: var(--white);
+  }
+
+  .aiv__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+  }
+
+  .aiv__note {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .aiv__visual {
+    position: relative;
+  }
+
+  .aiv__main {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+
+  .aiv__float {
+    position: absolute;
+    width: 46%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .aiv__float--1 {
+    bottom: -2rem;
+    left: -2.5rem;
+  }
+
+  .aiv__float--2 {
+    top: -2rem;
+    right: -1.5rem;
+    width: 40%;
+  }
+
+  @media (max-width: 920px) {
+    .aiv__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .aiv__visual {
+      margin-inline: 1.5rem;
+    }
+  }
+</style>

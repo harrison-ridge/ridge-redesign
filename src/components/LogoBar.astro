@@ -1,0 +1,71 @@
+---
+import { clients } from '../lib/site';
+---
+
+<section class="logos" aria-label="Brands we serve">
+  <div class="container">
+    <p class="logos__label">Trusted by 100+ national &amp; global brands</p>
+    <ul class="logos__grid">
+      {clients.map((c) => (
+        <li>
+          <img src={c.logo} alt={`${c.name} logo`} loading="lazy" height="40" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .logos {
+    background: var(--white);
+    padding-block: 3rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .logos__label {
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 2rem;
+  }
+
+  .logos__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2.25rem 3rem;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .logos__grid img {
+    max-height: 2.5rem;
+    width: auto;
+    max-width: 9.5rem;
+    object-fit: contain;
+    filter: grayscale(1) opacity(0.65);
+    transition: filter 0.2s ease;
+  }
+
+  .logos__grid img:hover {
+    filter: grayscale(0) opacity(1);
+  }
+
+  @media (max-width: 920px) {
+    .logos__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .logos__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

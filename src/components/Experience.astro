@@ -1,0 +1,115 @@
+---
+import { platforms } from '../lib/site';
+---
+
+<section class="exp section on-dark" id="experience">
+  <div class="container text-center">
+    <span class="kicker kicker--lime">Leverage Our Experience</span>
+    <h2 class="h-section">Certified on the platforms you count on</h2>
+    <p class="lead" style="margin-inline:auto">
+      Whether you want to get the most out of your marketing platforms or aren’t sure where
+      to begin, our team has the experience — and the certifications — to get you there.
+    </p>
+  </div>
+
+  <div class="exp__marquees">
+    <p class="exp__label">Certified &amp; partnered</p>
+    <div class="marquee">
+      <ul class="marquee__track">
+        {[...platforms, ...platforms].map((p) => (
+          <li class="chip chip--light" title={p.name}>
+            <img src={p.logo} alt={p.name} loading="lazy" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp {
+    background:
+      radial-gradient(45rem 28rem at 20% 0%, rgba(0, 171, 182, 0.25), transparent 60%),
+      var(--teal-deep);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .exp h2 {
+    color: var(--white);
+  }
+
+  .exp__marquees {
+    margin-top: 3.5rem;
+  }
+
+  .exp__label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin: 2.25rem 0 1rem;
+  }
+
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee__track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: scroll 45s linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .chip {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: var(--radius);
+    transition: transform 0.2s ease;
+  }
+
+  .chip:hover {
+    transform: translateY(-3px);
+  }
+
+  .chip--light {
+    background: var(--white);
+    padding: 1.75rem 3.25rem;
+    height: 7rem;
+  }
+
+  .chip--light img {
+    height: 3.5rem;
+    width: auto;
+    max-width: 15rem;
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+      justify-content: center;
+    }
+  }
+</style>

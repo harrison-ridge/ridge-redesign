@@ -1,0 +1,83 @@
+---
+import { assets } from '../lib/site';
+---
+
+<section class="agency section" id="agency">
+  <div class="container agency__grid">
+    <div class="agency__visual">
+      <img src={assets.barn} alt="The Ridge Marketing barn in Basking Ridge, NJ" loading="lazy" />
+    </div>
+
+    <div>
+      <span class="kicker">The Barn of Brands™</span>
+      <h2 class="h-section">Big-agency talent. No big-agency egos.</h2>
+      <p class="lead">
+        From a restored barn in Basking Ridge, our strategists, designers, developers and
+        producers have built brands for 100+ national and global companies — with the
+        responsiveness only a tight, senior team can deliver.
+      </p>
+      <ul class="agency__list">
+        <li><strong>Senior team, direct access.</strong> You work with the people doing the work.</li>
+        <li><strong>B2B in our bones.</strong> We thrive on complex products and long sales cycles.</li>
+        <li><strong>Full production in-house.</strong> Strategy through video, under one (barn) roof.</li>
+      </ul>
+      <a class="btn btn--teal" href="/contact/">Meet the Team</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .agency {
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .agency__grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .agency__visual img {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+  }
+
+  .agency__list {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .agency__list li {
+    padding-left: 1.75rem;
+    position: relative;
+    color: var(--gray-600);
+  }
+
+  .agency__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    background: var(--teal);
+  }
+
+  .agency__list strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 920px) {
+    .agency__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LogoBar from '../components/LogoBar.astro';
+import AiVisibility from '../components/AiVisibility.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import Services from '../components/Services.astro';
+import Results from '../components/Results.astro';
+import Agency from '../components/Agency.astro';
+import Experience from '../components/Experience.astro';
+import Insights from '../components/Insights.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { getLatestPosts } from '../lib/wp';
+
+const posts = await getLatestPosts(3);
+
+const title       = 'Ridge Marketing | Full-Service Digital Marketing & AI Visibility Agency';
+const description =
+  'Ridge Marketing is a full-service digital marketing agency in Basking Ridge, NJ specializing in AI visibility (SEO/AEO), web design, branding, content, video and B2B demand generation.';
+---
+
+<Base title={title} description={description}>
+  <Hero />
+  <LogoBar />
+  <FeaturedWork />
+  <AiVisibility />
+  <Services />
+  <Results />
+  <Agency />
+  <Experience />
+  <Insights posts={posts} />
+  <CtaBanner />
+</Base>

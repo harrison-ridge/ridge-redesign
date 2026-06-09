@@ -1,0 +1,135 @@
+---
+import type { Post } from '../lib/wp';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', {
+    month: 'long',
+    day:   'numeric',
+    year:  'numeric',
+  });
+---
+
+<section class="insights section" id="insights">
+  <div class="container">
+    <div class="insights__head">
+      <div>
+        <span class="kicker">Insights</span>
+        <h2 class="h-section">Thinking that keeps you ahead</h2>
+      </div>
+      <a class="btn btn--ghost-dark" href="https://ridgemarketing.com/blog/">All Articles</a>
+    </div>
+
+    <div class="insights__grid">
+      {posts.map((p) => (
+        <article class="post">
+          <a href={p.url} class="post__media" aria-hidden="true" tabindex="-1">
+            {p.image && <img src={p.image} alt="" loading="lazy" />}
+          </a>
+          <div class="post__body">
+            <time datetime={p.date}>{fmt(p.date)}</time>
+            <h3><a href={p.url}>{p.title}</a></h3>
+            <p>{p.excerpt}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .insights {
+    background: var(--teal-wash);
+  }
+
+  .insights__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .insights__head h2 {
+    margin-bottom: 0;
+  }
+
+  .insights__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .post {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .post:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .post__media img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .post__body {
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+
+  .post time {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+  }
+
+  .post h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    margin: 0.5rem 0 0.5rem;
+  }
+
+  .post h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post h3 a:hover {
+    color: var(--teal-dark);
+  }
+
+  .post p {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    margin: 0;
+  }
+
+  @media (max-width: 920px) {
+    .insights__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .insights__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  }
+</style>
